@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michael Kunkel</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="js/stl-viewer.js"></script>
+    <script type="module" src="js/scan-demo.js"></script>
+    <script type="module" src="js/pipeline.js"></script>
+</head>
+
+<body class="theme-grid">
+
+<div class="content">
+
+    <nav>
+        <a href="projects.html" class="active"> Portfolio</a>
+        <a href="index.html">Home</a>
+    </nav>
+
+    <h1>What I've been working on</h1>
+
+    <div>
+
+        <h3 style="text-align: center; margin-bottom: 15px;">Aurelia X8 Drone Rebuild <span class="title-meta">| ACIS Laboratories, UVic</span></h3>
+
+        <div class="project-card">
+
+            <div class="model-viewer">
+                <div class="model-stage">
+                    <p class="model-status">Loading 3D model&hellip;</p>
+                    <p class="model-hint">Drag to rotate &middot; Scroll to zoom</p>
+                </div>
+                <div class="model-tabs" role="group" aria-label="Choose part">
+                    <button type="button" data-part="both" class="active">Both</button>
+                    <button type="button" data-part="dome">Dome</button>
+                    <button type="button" data-part="box">Box</button>
+                </div>
+                <div class="model-tabs model-tabs-small" role="group" aria-label="Other printed parts">
+                    <button type="button" data-part="wifi-top">Wi-Fi enclosure top</button>
+                    <button type="button" data-part="wifi-bottom">Wi-Fi enclosure bottom</button>
+                    <button type="button" data-part="clamp-main">Antenna clamp</button>
+                    <button type="button" data-part="clamp-cap">Clamp cap</button>
+                </div>
+            </div>
+
+            <div class="project-text">
+                <p style="margin-top: 0;">After the lab's Aurelia X8 Standard crashed, I took on its rebuild, combining CAD design, additive manufacturing, electronics work and avionics checks.</p>
+                <ul>
+                    <li><strong>Radome lid and box:</strong> I modelled a 221 mm faceted dome in SolidWorks from surface
+                        lofts that I knitted and thickened into a 2 mm shell. It sits on a box cover with a three-ledge
+                        bayonet lock. I reworked the cover to stop print failures and to use about 20% less material
+                        without moving the mounting holes or the lock geometry.</li>
+                    <li><strong>Antenna mounts:</strong> I designed split clamps that bolt over two angled landing-gear
+                        struts. Each clamp has angled sleeves holding my own enclosures for the Taoglas Wi-Fi antennas,
+                        and it prints in PETG with no supports.</li>
+                    <li><strong>Battery bay:</strong> I rebuilt the battery bay with a printed rear lock that holds the
+                        pack securely in flight but releases easily for the operator.</li>
+                    <li><strong>Electronics and avionics:</strong> I inspected and tested all eight motors after the
+                        crash and rewired the full aircraft to make sure it was intact. I also bench-checked the
+                        Herelink air unit and the Gremsy T3V3 gimbal.</li>
+                </ul>
+                <p class="tools"><strong>Tools:</strong> SolidWorks, Bambu Studio, Bambu Lab H2C, PETG, Arduino (C/C++)</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div>
+
+        <h3 style="text-align: center; margin-bottom: 15px;">DJI Manifold 3 Data Collection <span class="title-meta">| ACIS Laboratories, UVic</span></h3>
+
+        <div class="project-card">
+
+            <div class="project-text">
+                <p style="margin-top: 0;">An onboard data-logging app for the DJI Manifold 3 companion computer. It records the
+                    aircraft's sensors in flight and turns the lidar data into 3D point clouds after the flight.</p>
+                <ul>
+                    <li><strong>Sensor logging:</strong> written in C on DJI's Payload SDK (v3.16). It logs GPS, RTK,
+                        fused position and visual odometry, altitude, obstacle-avoidance data, battery and ESC health,
+                        flight status, remote-control input and gimbal angles to timestamped CSV files, one folder per
+                        session.</li>
+                    <li><strong>Vision and lidar capture:</strong> it records all 12 stereo perception cameras at a
+                        pilot-set picture rate, and grabs lidar frames from the aircraft's built-in lidar.</li>
+                    <li><strong>Zenmuse L3 scanning:</strong> it records the L3 payload lidar while moving the gimbal
+                        through scan patterns (Sweep, Step &amp; Stare, Raster and Tilt Scan) to cover more of the scene
+                        in one flight.</li>
+                    <li><strong>Pilot controls:</strong> custom buttons in DJI Pilot let the pilot start a capture,
+                        start or stop recording, set the picture rate, toggle L3 recording and choose a gimbal pattern,
+                        all from the controller.</li>
+                    <li><strong>Point-cloud processing:</strong> Python tools merge lidar frames into PLY point clouds.
+                        They use the aircraft's pose plus ICP registration to line frames up, average points into 2 cm
+                        cubes, and drop stray points. The L3 stream comes out as a coloured cloud. Raw camera frames are
+                        converted to PNG.</li>
+                    <li><strong>Field-ready:</strong> a systemd service starts the app when the aircraft powers up, and
+                        it recovers on its own from lidar subscriptions the aircraft leaves stuck after a restart.</li>
+                </ul>
+                <p class="tools"><strong>Tools:</strong> C, Python, DJI Payload SDK, DJI Manifold 3, Zenmuse L3,
+                    Linux/systemd, NumPy</p>
+            </div>
+
+            <div class="model-viewer scan-demo">
+                <div class="model-stage">
+                    <p class="model-status" hidden>3D viewer is not supported in this browser.</p>
+                    <p class="model-hint">Drag to rotate &middot; Scroll to zoom</p>
+                </div>
+                <div class="model-tabs" role="group" aria-label="Gimbal pattern"></div>
+                <div class="pipeline"></div>
+                <p class="pipeline-hint">Where the data goes &middot; hover or tap a box to trace it</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div>
+
+        <h3 style="text-align: center; margin-bottom: 15px;">Automation of UGV Clearpath Jackal <span class="title-meta">| ACIS Laboratories, UVic</span></h3>
+
+        <div class="project-card">
+
+            <img src="images/project1.jpg" alt="Clearpath Jackal" class="project-img"
+                style="height: 325px; object-fit: cover;">
+
+            <div class="project-text">
+                <p style="margin-top: 0;">Operating within the ACIS Lab, a research facility dedicated to AI,
+                    automation, and autonomous systems, I develop the core software automation for the Clearpath
+                    Jackal robot using ROS and Bash scripting.</p>
+                <ul>
+                    <li><strong>Autonomous navigation:</strong> developed and validated point-to-point navigation
+                        logic for the Jackal in a simulated environment using ROS, Bash scripting and simulated LiDAR
+                        data, proving reliable, collision-free path planning before physical deployment.</li>
+                    <li><strong>Remote testing pipelines:</strong> wrote custom Bash scripts executed via SSH to
+                        launch ROS simulation nodes, streamlining the evaluation of autonomous mapping and obstacle
+                        avoidance algorithms.</li>
+                    <li><strong>Robotics tooling:</strong> gained hands-on experience with ROS and robotic simulation
+                        tools, skills that are crucial for my future career in biomedical engineering.</li>
+                    <li><strong>Teamwork:</strong> divided workloads with a teammate and presented regular status
+                        updates to the lab manager, ensuring project milestones were completed on time.</li>
+                </ul>
+                <p class="tools"><strong>Tools:</strong> ROS, Bash, SSH, simulated LiDAR</p>
+                <p>
+                    <a href="https://github.com/MichaelKunkel/jackal_ws" target="_blank"
+                        style="font-weight: bold;">View Repository &rarr;</a>
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div>
+
+        <h3 style="text-align: center; margin-bottom: 15px;">AI In Robotic Surgery</h3>
+
+        <div class="project-card">
+
+            <div class="project-text">
+                <ul>
+                    <li><strong>Applications:</strong> investigated the potential of AI to transform robotic surgery
+                        by analyzing real-world applications, identifying limitations, and proposing solutions to
+                        improve precision and patient outcomes.</li>
+                    <li><strong>Risks and ethics:</strong> evaluated the risks, benefits, and ethical considerations of
+                        AI in surgery through global case studies, building evidence-based arguments supported by
+                        professional sources.</li>
+                    <li><strong>Research skills:</strong> located credible sources, analyzed technical information,
+                        and organized the findings into a structured paper addressing real-world healthcare
+                        challenges.</li>
+                </ul>
+            </div>
+
+            <img src="images/project2.jpeg" alt="AI in Robotic Surgery" class="project-img">
+
+        </div>
+
+    </div>
+
+    <div>
+
+        <h3 style="text-align: center; margin-bottom: 15px;">SolidWorks Design Lab</h3>
+
+        <div class="project-card">
+
+            <img src="images/project4.png" alt="SolidWorks Design Lab" class="project-img">
+
+            <div class="project-text">
+                <ul>
+                    <li><strong>Parametric modelling:</strong> created parametric 3D models and assemblies in
+                        SolidWorks through weekly design labs and assignments, building strong spatial visualization
+                        and CAD design skills.</li>
+                    <li><strong>Drawings and GD&amp;T:</strong> produced professional mechanical drawings and
+                        dimensioned parts by applying CAD standards and geometric dimensioning &amp; tolerancing
+                        (GD&amp;T).</li>
+                    <li><strong>Design for manufacture:</strong> applied mechanical design principles through
+                        iterative modelling and manufacturability analysis, designing custom support fixtures and
+                        components for simulated jig development and manufacturing processes.</li>
+                </ul>
+                <p class="tools"><strong>Tools:</strong> SolidWorks, GD&amp;T</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div>
+
+        <h3 style="text-align: center; margin-bottom: 15px;">Smart Hygiene Sensor System</h3>
+
+        <div class="project-card">
+
+            <div class="project-text">
+                <p style="margin-top: 0;">A real-time, sensor-based monitoring station, designed and prototyped to
+                    evaluate handwashing compliance and track hygiene trends in healthcare environments.</p>
+                <ul>
+                    <li><strong>Sensing hardware:</strong> integrated electrical hardware and mechanical sensors
+                        using MicroPython so the system captures data in real time.</li>
+                    <li><strong>Web interface:</strong> the captured data is displayed on a custom, responsive web
+                        interface.</li>
+                    <li><strong>Systems approach:</strong> the end-to-end development relied on systems engineering,
+                        front-end coding and close team collaboration so the hardware and software worked together
+                        seamlessly.</li>
+                </ul>
+                <p class="tools"><strong>Tools:</strong> MicroPython, electronics prototyping, front-end web
+                    development</p>
+            </div>
+
+            <img src="images/project3.JPEG" alt="Smart Hygiene Sensor System prototype on breadboards"
+                class="project-img" style="height: 325px; object-fit: cover;">
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
